@@ -1,0 +1,384 @@
+/* Core Variables - The Cyberpunk Vibe */
+
+/* --- LOCAL FONT IMPORT --- */
+@font-face {
+    font-family: 'Orbitron'; /* CHANGED from 'Outfit' so it matches your variables! */
+    src: url('./assets/fonts/Orbitron-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Orbitron'; /* CHANGED */
+    src: url('./assets/fonts/Orbitron-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Orbitron'; /* CHANGED */
+    src: url('./assets/fonts/Orbitron-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+/* Update your variables at the top */
+:root {
+    --bg-dark: #0a0a0f;
+    --text-main: #ffffff;
+    --text-dim: #a0a0b0;
+    --neon-accent: #00ffcc; /* Toxic Cyan */
+    --neon-secondary: #bc13fe; /* Cyber Purple - NEW! */
+    
+    /* These will now perfectly trigger your local files! */
+    --font-main: 'Orbitron', sans-serif;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif; /* Note: Make sure you also have Inter downloaded if you use this for body text! */
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+}
+
+/* Navbar Setup */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(10, 10, 15, 0.9);
+    border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--neon-accent);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: var(--font-heading); /* Makes the font blocky and techy */
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 15px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* The Tactical Hover Effect */
+.nav-links a:hover {
+    color: var(--neon-accent);
+    border: 1px solid var(--neon-accent);
+    background: rgba(0, 255, 204, 0.05);
+    box-shadow: inset 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    /* This creates a glowing light effect behind the text */
+    background: radial-gradient(circle at 30% 50%, #1a1a2e 0%, var(--bg-dark) 60%);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.hero p {
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* The Glowing Button */
+.cta-btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--bg-dark);
+    background-color: var(--neon-accent);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+    transition: all 0.3s ease;
+    font-family: var(--font-heading);
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 255, 204, 0.8);
+}
+
+/* --- HERO LAYOUT UPDATES --- */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Pushes text left and cube right */
+    padding: 0 10%;
+    background: radial-gradient(circle at 30% 50%, #1a1a2e 0%, var(--bg-dark) 60%);
+    overflow: hidden;
+}
+
+.hero-left {
+    max-width: 600px;
+    z-index: 2;
+}
+
+.hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+    z-index: 1;
+    perspective: 1000px; /* Gives the 3D depth effect */
+}
+
+/* --- THE 3D CYBER-CORE --- */
+.tech-core {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: floatAndRotate 12s infinite linear;
+}
+
+/* The main glowing box */
+.core-inner {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border: 2px solid var(--neon-accent);
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(0, 255, 204, 0.2), 
+                inset 0 0 40px rgba(0, 255, 204, 0.2);
+    background: linear-gradient(135deg, rgba(0, 255, 204, 0.05), transparent);
+}
+
+/* Creating the extra 3D layers using pseudo-elements */
+.tech-core::before, .tech-core::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(0, 255, 204, 0.4);
+    border-radius: 15px;
+}
+
+.tech-core::before {
+    transform: rotateX(45deg) rotateY(45deg);
+}
+
+.tech-core::after {
+    transform: rotateX(-45deg) rotateY(-45deg);
+}
+
+/* --- THE SEAMLESS KEYFRAME ANIMATION --- */
+@keyframes floatAndRotate {
+    0% {
+        transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotateX(20deg) rotateY(90deg);
+    }
+    50% {
+        transform: translateY(0px) rotateX(40deg) rotateY(180deg);
+    }
+    75% {
+        transform: translateY(20px) rotateX(20deg) rotateY(270deg);
+    }
+    100% {
+        transform: translateY(0px) rotateX(0deg) rotateY(360deg);
+    }
+}
+/* --- HARDWARE GRID SECTION --- */
+.hardware-section {
+    padding: 80px 10%;
+    background-color: var(--bg-dark);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--text-main);
+    margin-bottom: 50px;
+    text-align: center;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(188, 19, 254, 0.4); /* Purple glow */
+}
+
+.grid-container {
+    display: grid;
+    /* This makes the grid automatically resize for mobile/desktop! */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* --- THE GLASSMORPHISM CARDS --- */
+.card {
+    background: rgba(255, 255, 255, 0.03); /* Barely visible white */
+    backdrop-filter: blur(10px); /* The frosted glass effect */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Futuristic hover effect */
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--neon-accent);
+    box-shadow: 0 10px 30px rgba(0, 255, 204, 0.15);
+}
+
+/* Abstract placeholder blocks for hardware images */
+.card-visual {
+    height: 180px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #12121c, #1a1a2e);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Giving each card a unique ambient glow */
+.gpu-glow { box-shadow: inset 0 0 50px rgba(0, 255, 204, 0.1); }
+.cpu-glow { box-shadow: inset 0 0 50px rgba(188, 19, 254, 0.1); }
+.cooling-glow { box-shadow: inset 0 0 50px rgba(0, 153, 255, 0.1); }
+
+/* Card Typography */
+.card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.specs {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.specs li {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Tactical bullet points */
+.specs span {
+    color: var(--neon-secondary);
+    font-family: var(--font-heading);
+    font-weight: bold;
+}
+
+/* Price and Button Row */
+.buy-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+}
+
+.price {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--neon-accent);
+}
+
+.buy-btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--neon-secondary);
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    transition: all 0.3s ease;
+}
+
+.buy-btn:hover {
+    background: var(--neon-secondary);
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+    color: #fff;
+}
+
+/* --- SECURE TERMINAL FOOTER --- */
+.cyber-footer {
+    background-color: #050508;
+    border-top: 1px solid rgba(0, 255, 204, 0.2);
+    padding: 40px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.footer-logo span {
+    color: var(--neon-accent);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.encrypted-text {
+    font-family: monospace; /* Gives it that hacker typing look */
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--neon-secondary); /* Purple hover effect */
+}
